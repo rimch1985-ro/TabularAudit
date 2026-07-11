@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "0.1",
+  "dataset": "Customers",
+  "settings": {
+    "culture": "es-NI",
+    "headers": { "trim": true, "caseSensitive": false },
+    "values": { "trim": true, "emptyValues": ["", "NULL", "N/A", "-"] },
+    "csv": { "delimiter": ",", "encoding": "utf-8" }
+  },
+  "rules": [
+    { "id": "customerid-column", "rule": "required_column", "column": "CustomerId", "severity": "error" },
+    { "id": "email-column", "rule": "required_column", "column": "Email", "severity": "error" },
+    { "id": "customerid-required", "rule": "required", "column": "CustomerId", "severity": "error" },
+    { "id": "customerid-unique", "rule": "unique", "column": "CustomerId", "severity": "error" },
+    { "id": "email-format", "rule": "email", "column": "Email", "severity": "warning" },
+    { "id": "status-catalog", "rule": "allowed_values", "column": "Status",
+      "values": ["Active", "Inactive", "Blocked"], "severity": "error" },
+    { "id": "createdat-date", "rule": "date", "column": "CreatedAt",
+      "format": "yyyy-MM-dd", "severity": "error" }
+  ]
+}

@@ -1,0 +1,6 @@
+Amount,Quantity,Price,Active
+100.50,10,20.00,true
+abc,10,20.00,true
+100.50,7.5,20.00,true
+100.50,10,xyz,true
+100.50,10,20.00,maybe

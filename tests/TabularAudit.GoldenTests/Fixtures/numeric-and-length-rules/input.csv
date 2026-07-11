@@ -1,0 +1,7 @@
+Code,Quantity,Price,Description,Sku
+ABCD,5,100,Short desc,ABC-1234
+AB,5,100,Short desc,ABC-1234
+ABCD,-5,100,Short desc,ABC-1234
+ABCD,5,99999,Short desc,ABC-1234
+ABCD,5,100,xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx,ABC-1234
+ABCD,5,100,Short desc,xyz-0001

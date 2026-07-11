@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "0.1",
+  "dataset": "ExcelBasic",
+  "settings": {
+    "culture": "en-US",
+    "headers": { "trim": true, "caseSensitive": false },
+    "values": { "trim": true, "emptyValues": ["", "NULL", "N/A", "-"] },
+    "csv": { "delimiter": ",", "encoding": "utf-8" }
+  },
+  "rules": [
+    { "id": "code-column", "rule": "required_column", "column": "Code", "severity": "error" },
+    { "id": "amount-min", "rule": "min", "column": "Amount", "min": 10, "severity": "error" },
+    { "id": "amount-max", "rule": "max", "column": "Amount", "max": 100, "severity": "error" },
+    { "id": "createdat-date", "rule": "date", "column": "CreatedAt", "format": "yyyy-MM-dd", "severity": "error" },
+    { "id": "active-boolean", "rule": "boolean", "column": "Active", "severity": "error" }
+  ]
+}

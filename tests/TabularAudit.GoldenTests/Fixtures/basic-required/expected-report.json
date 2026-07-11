@@ -1,0 +1,40 @@
+{
+  "tool": "TabularAudit",
+  "version": "0.1.0",
+  "schemaVersion": "0.1",
+  "generatedAt": "STABLE_TIMESTAMP",
+  "input": {
+    "file": "input.csv",
+    "rulesFile": "rules.json",
+    "dataset": "BasicRequired",
+    "culture": "en-US",
+    "redacted": false
+  },
+  "summary": {
+    "result": "FAILED",
+    "exitCode": 1,
+    "rowsAnalyzed": 3,
+    "columnsAnalyzed": 2,
+    "findings": { "error": 2, "warning": 0, "info": 0, "total": 2 }
+  },
+  "findings": [
+    {
+      "id": "email-column",
+      "severity": "error",
+      "ruleId": "required_column",
+      "column": "Email",
+      "row": null,
+      "value": null,
+      "message": "Missing required column: Email"
+    },
+    {
+      "id": "name-required",
+      "severity": "error",
+      "ruleId": "required",
+      "column": "Name",
+      "row": 2,
+      "value": "",
+      "message": "Missing required value in column 'Name' at row 2."
+    }
+  ]
+}

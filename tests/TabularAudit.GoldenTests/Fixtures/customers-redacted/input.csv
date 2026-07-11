@@ -1,0 +1,8 @@
+CustomerId,Email,Status,CreatedAt
+CUST-00001,ana.lopez@example.com,Active,2026-01-15
+CUST-00002,carlos.perez@example.com,Inactive,2026-02-20
+CUST-00003,,Active,2026-03-05
+CUST-00003,maria.gomez@example.com,Blocked,2026-03-10
+CUST-00004,john.doe@,Active,2026-04-01
+CUST-00005,sofia.ramirez@example.com,Suspended,2026-05-12
+CUST-00006,pedro.martinez@example.com,Active,2026-13-40

@@ -1,0 +1,58 @@
+{
+  "tool": "TabularAudit",
+  "version": "0.1.0",
+  "schemaVersion": "0.1",
+  "generatedAt": "STABLE_TIMESTAMP",
+  "input": {
+    "file": "input.csv",
+    "rulesFile": "rules.json",
+    "dataset": "TypeRules",
+    "culture": "en-US",
+    "redacted": true
+  },
+  "summary": {
+    "result": "FAILED",
+    "exitCode": 1,
+    "rowsAnalyzed": 5,
+    "columnsAnalyzed": 4,
+    "findings": { "error": 4, "warning": 0, "info": 0, "total": 4 }
+  },
+  "findings": [
+    {
+      "id": "amount-number",
+      "severity": "error",
+      "ruleId": "number",
+      "column": "Amount",
+      "row": 2,
+      "value": "***REDACTED***",
+      "message": "Invalid number value."
+    },
+    {
+      "id": "quantity-integer",
+      "severity": "error",
+      "ruleId": "integer",
+      "column": "Quantity",
+      "row": 3,
+      "value": "***REDACTED***",
+      "message": "Invalid integer value."
+    },
+    {
+      "id": "price-decimal",
+      "severity": "error",
+      "ruleId": "decimal",
+      "column": "Price",
+      "row": 4,
+      "value": "***REDACTED***",
+      "message": "Invalid decimal value."
+    },
+    {
+      "id": "active-boolean",
+      "severity": "error",
+      "ruleId": "boolean",
+      "column": "Active",
+      "row": 5,
+      "value": "***REDACTED***",
+      "message": "Invalid boolean value."
+    }
+  ]
+}

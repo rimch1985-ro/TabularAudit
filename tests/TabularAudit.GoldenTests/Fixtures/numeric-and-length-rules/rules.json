@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "0.1",
+  "dataset": "NumericAndLengthRules",
+  "settings": {
+    "culture": "en-US",
+    "headers": { "trim": true, "caseSensitive": false },
+    "values": { "trim": true, "emptyValues": ["", "NULL", "N/A", "-"] },
+    "csv": { "delimiter": ",", "encoding": "utf-8" }
+  },
+  "rules": [
+    { "id": "code-min-length", "rule": "min_length", "column": "Code", "minLength": 4, "severity": "error" },
+    { "id": "quantity-min", "rule": "min", "column": "Quantity", "min": 0, "severity": "error" },
+    { "id": "price-max", "rule": "max", "column": "Price", "max": 10000, "severity": "error" },
+    { "id": "description-max-length", "rule": "max_length", "column": "Description", "maxLength": 20, "severity": "error" },
+    { "id": "sku-pattern", "rule": "regex", "column": "Sku", "pattern": "^[A-Z]{3}-\\d{4}$", "severity": "error" }
+  ]
+}

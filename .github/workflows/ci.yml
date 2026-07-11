@@ -1,0 +1,33 @@
+# Build + test on every push and pull request (spec §16, backlog TA-027).
+# Deliberately minimal: no NuGet publishing, no release automation, no secrets required.
+# TreatWarningsAsErrors=true comes from Directory.Build.props, so any warning fails this build.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          # .NET 10 is an LTS release (GA November 2025); no preview channel or
+          # special setup is required.
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --no-restore --configuration Release
+
+      # Runs all three suites (UnitTests, IntegrationTests, GoldenTests).
+      - name: Test
+        run: dotnet test --no-build --configuration Release

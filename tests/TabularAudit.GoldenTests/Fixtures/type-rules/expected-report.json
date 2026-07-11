@@ -1,0 +1,58 @@
+{
+  "tool": "TabularAudit",
+  "version": "0.1.0",
+  "schemaVersion": "0.1",
+  "generatedAt": "STABLE_TIMESTAMP",
+  "input": {
+    "file": "input.csv",
+    "rulesFile": "rules.json",
+    "dataset": "TypeRules",
+    "culture": "en-US",
+    "redacted": false
+  },
+  "summary": {
+    "result": "FAILED",
+    "exitCode": 1,
+    "rowsAnalyzed": 5,
+    "columnsAnalyzed": 4,
+    "findings": { "error": 4, "warning": 0, "info": 0, "total": 4 }
+  },
+  "findings": [
+    {
+      "id": "amount-number",
+      "severity": "error",
+      "ruleId": "number",
+      "column": "Amount",
+      "row": 2,
+      "value": "abc",
+      "message": "Value 'abc' in column 'Amount' at row 2 is not a valid number."
+    },
+    {
+      "id": "quantity-integer",
+      "severity": "error",
+      "ruleId": "integer",
+      "column": "Quantity",
+      "row": 3,
+      "value": "7.5",
+      "message": "Value '7.5' in column 'Quantity' at row 3 is not a valid integer."
+    },
+    {
+      "id": "price-decimal",
+      "severity": "error",
+      "ruleId": "decimal",
+      "column": "Price",
+      "row": 4,
+      "value": "xyz",
+      "message": "Value 'xyz' in column 'Price' at row 4 is not a valid decimal value."
+    },
+    {
+      "id": "active-boolean",
+      "severity": "error",
+      "ruleId": "boolean",
+      "column": "Active",
+      "row": 5,
+      "value": "maybe",
+      "message": "Value 'maybe' in column 'Active' at row 5 is not a valid boolean."
+    }
+  ]
+}

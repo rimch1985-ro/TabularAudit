@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "0.1",
+  "dataset": "BasicRequired",
+  "settings": {
+    "culture": "en-US",
+    "headers": { "trim": true, "caseSensitive": false },
+    "values": { "trim": true, "emptyValues": ["", "NULL", "N/A", "-"] },
+    "csv": { "delimiter": ",", "encoding": "utf-8" }
+  },
+  "rules": [
+    { "id": "customerid-column", "rule": "required_column", "column": "CustomerId", "severity": "error" },
+    { "id": "email-column", "rule": "required_column", "column": "Email", "severity": "error" },
+    { "id": "name-required", "rule": "required", "column": "Name", "severity": "error" }
+  ]
+}

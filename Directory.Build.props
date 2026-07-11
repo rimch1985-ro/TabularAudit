@@ -1,0 +1,16 @@
+<Project>
+
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <LangVersion>latest</LangVersion>
+    <Deterministic>true</Deterministic>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <RepositoryUrl>https://github.com/your-org/TabularAudit</RepositoryUrl>
+    <Authors>Rolando Iván Medrano Chávez</Authors>
+    <Product>TabularAudit</Product>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+
+</Project>

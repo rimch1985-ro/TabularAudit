@@ -1,0 +1,58 @@
+{
+  "tool": "TabularAudit",
+  "version": "0.1.0",
+  "schemaVersion": "0.1",
+  "generatedAt": "STABLE_TIMESTAMP",
+  "input": {
+    "file": "input.csv",
+    "rulesFile": "rules.json",
+    "dataset": "Customers",
+    "culture": "es-NI",
+    "redacted": true
+  },
+  "summary": {
+    "result": "FAILED",
+    "exitCode": 1,
+    "rowsAnalyzed": 7,
+    "columnsAnalyzed": 4,
+    "findings": { "error": 3, "warning": 1, "info": 0, "total": 4 }
+  },
+  "findings": [
+    {
+      "id": "customerid-unique",
+      "severity": "error",
+      "ruleId": "unique",
+      "column": "CustomerId",
+      "row": 4,
+      "value": "***REDACTED***",
+      "message": "Duplicate value found."
+    },
+    {
+      "id": "email-format",
+      "severity": "warning",
+      "ruleId": "email",
+      "column": "Email",
+      "row": 5,
+      "value": "***REDACTED***",
+      "message": "Invalid email format."
+    },
+    {
+      "id": "status-catalog",
+      "severity": "error",
+      "ruleId": "allowed_values",
+      "column": "Status",
+      "row": 6,
+      "value": "***REDACTED***",
+      "message": "Value is not in the allowed catalog."
+    },
+    {
+      "id": "createdat-date",
+      "severity": "error",
+      "ruleId": "date",
+      "column": "CreatedAt",
+      "row": 7,
+      "value": "***REDACTED***",
+      "message": "Invalid date value."
+    }
+  ]
+}

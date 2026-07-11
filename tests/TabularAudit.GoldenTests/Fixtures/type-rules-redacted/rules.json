@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "0.1",
+  "dataset": "TypeRules",
+  "settings": {
+    "culture": "en-US",
+    "headers": { "trim": true, "caseSensitive": false },
+    "values": { "trim": true, "emptyValues": ["", "NULL", "N/A", "-"] },
+    "csv": { "delimiter": ",", "encoding": "utf-8" }
+  },
+  "rules": [
+    { "id": "amount-number", "rule": "number", "column": "Amount", "severity": "error" },
+    { "id": "quantity-integer", "rule": "integer", "column": "Quantity", "severity": "error" },
+    { "id": "price-decimal", "rule": "decimal", "column": "Price", "severity": "error" },
+    { "id": "active-boolean", "rule": "boolean", "column": "Active", "severity": "error" }
+  ]
+}

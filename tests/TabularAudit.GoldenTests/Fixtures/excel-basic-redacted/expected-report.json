@@ -1,0 +1,49 @@
+{
+  "tool": "TabularAudit",
+  "version": "0.1.0",
+  "schemaVersion": "0.1",
+  "generatedAt": "STABLE_TIMESTAMP",
+  "input": {
+    "file": "input.xlsx",
+    "rulesFile": "rules.json",
+    "dataset": "ExcelBasic",
+    "culture": "en-US",
+    "redacted": true
+  },
+  "summary": {
+    "result": "FAILED",
+    "exitCode": 1,
+    "rowsAnalyzed": 4,
+    "columnsAnalyzed": 4,
+    "findings": { "error": 3, "warning": 0, "info": 0, "total": 3 }
+  },
+  "findings": [
+    {
+      "id": "amount-max",
+      "severity": "error",
+      "ruleId": "max",
+      "column": "Amount",
+      "row": 2,
+      "value": "***REDACTED***",
+      "message": "Value is above the maximum allowed."
+    },
+    {
+      "id": "createdat-date",
+      "severity": "error",
+      "ruleId": "date",
+      "column": "CreatedAt",
+      "row": 3,
+      "value": "***REDACTED***",
+      "message": "Invalid date value."
+    },
+    {
+      "id": "active-boolean",
+      "severity": "error",
+      "ruleId": "boolean",
+      "column": "Active",
+      "row": 4,
+      "value": "***REDACTED***",
+      "message": "Invalid boolean value."
+    }
+  ]
+}

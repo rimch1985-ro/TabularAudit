@@ -1,0 +1,58 @@
+{
+  "tool": "TabularAudit",
+  "version": "0.1.0",
+  "schemaVersion": "0.1",
+  "generatedAt": "STABLE_TIMESTAMP",
+  "input": {
+    "file": "input.csv",
+    "rulesFile": "rules.json",
+    "dataset": "Customers",
+    "culture": "es-NI",
+    "redacted": false
+  },
+  "summary": {
+    "result": "FAILED",
+    "exitCode": 1,
+    "rowsAnalyzed": 7,
+    "columnsAnalyzed": 4,
+    "findings": { "error": 3, "warning": 1, "info": 0, "total": 4 }
+  },
+  "findings": [
+    {
+      "id": "customerid-unique",
+      "severity": "error",
+      "ruleId": "unique",
+      "column": "CustomerId",
+      "row": 4,
+      "value": "CUST-00003",
+      "message": "Duplicate value 'CUST-00003' in column 'CustomerId' at row 4."
+    },
+    {
+      "id": "email-format",
+      "severity": "warning",
+      "ruleId": "email",
+      "column": "Email",
+      "row": 5,
+      "value": "john.doe@",
+      "message": "Invalid email format in column 'Email' at row 5: john.doe@"
+    },
+    {
+      "id": "status-catalog",
+      "severity": "error",
+      "ruleId": "allowed_values",
+      "column": "Status",
+      "row": 6,
+      "value": "Suspended",
+      "message": "Value 'Suspended' in column 'Status' at row 6 is not in the allowed catalog."
+    },
+    {
+      "id": "createdat-date",
+      "severity": "error",
+      "ruleId": "date",
+      "column": "CreatedAt",
+      "row": 7,
+      "value": "2026-13-40",
+      "message": "Invalid date value in column 'CreatedAt' at row 7: 2026-13-40"
+    }
+  ]
+}

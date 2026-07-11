@@ -1,0 +1,67 @@
+{
+  "tool": "TabularAudit",
+  "version": "0.1.0",
+  "schemaVersion": "0.1",
+  "generatedAt": "STABLE_TIMESTAMP",
+  "input": {
+    "file": "input.csv",
+    "rulesFile": "rules.json",
+    "dataset": "NumericAndLengthRules",
+    "culture": "en-US",
+    "redacted": false
+  },
+  "summary": {
+    "result": "FAILED",
+    "exitCode": 1,
+    "rowsAnalyzed": 6,
+    "columnsAnalyzed": 5,
+    "findings": { "error": 5, "warning": 0, "info": 0, "total": 5 }
+  },
+  "findings": [
+    {
+      "id": "code-min-length",
+      "severity": "error",
+      "ruleId": "min_length",
+      "column": "Code",
+      "row": 2,
+      "value": "AB",
+      "message": "Value 'AB' in column 'Code' at row 2 is shorter than the minimum length (4)."
+    },
+    {
+      "id": "quantity-min",
+      "severity": "error",
+      "ruleId": "min",
+      "column": "Quantity",
+      "row": 3,
+      "value": "-5",
+      "message": "Value '-5' in column 'Quantity' at row 3 is below the minimum allowed (0)."
+    },
+    {
+      "id": "price-max",
+      "severity": "error",
+      "ruleId": "max",
+      "column": "Price",
+      "row": 4,
+      "value": "99999",
+      "message": "Value '99999' in column 'Price' at row 4 is above the maximum allowed (10000)."
+    },
+    {
+      "id": "description-max-length",
+      "severity": "error",
+      "ruleId": "max_length",
+      "column": "Description",
+      "row": 5,
+      "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "message": "Value 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' in column 'Description' at row 5 is longer than the maximum length (20)."
+    },
+    {
+      "id": "sku-pattern",
+      "severity": "error",
+      "ruleId": "regex",
+      "column": "Sku",
+      "row": 6,
+      "value": "xyz-0001",
+      "message": "Value 'xyz-0001' in column 'Sku' at row 6 does not match the required pattern."
+    }
+  ]
+}

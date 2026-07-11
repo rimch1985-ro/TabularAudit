@@ -1,0 +1,49 @@
+{
+  "tool": "TabularAudit",
+  "version": "0.1.0",
+  "schemaVersion": "0.1",
+  "generatedAt": "STABLE_TIMESTAMP",
+  "input": {
+    "file": "input.xlsx",
+    "rulesFile": "rules.json",
+    "dataset": "ExcelBasic",
+    "culture": "en-US",
+    "redacted": false
+  },
+  "summary": {
+    "result": "FAILED",
+    "exitCode": 1,
+    "rowsAnalyzed": 4,
+    "columnsAnalyzed": 4,
+    "findings": { "error": 3, "warning": 0, "info": 0, "total": 3 }
+  },
+  "findings": [
+    {
+      "id": "amount-max",
+      "severity": "error",
+      "ruleId": "max",
+      "column": "Amount",
+      "row": 2,
+      "value": "150",
+      "message": "Value '150' in column 'Amount' at row 2 is above the maximum allowed (100)."
+    },
+    {
+      "id": "createdat-date",
+      "severity": "error",
+      "ruleId": "date",
+      "column": "CreatedAt",
+      "row": 3,
+      "value": "not-a-date",
+      "message": "Invalid date value in column 'CreatedAt' at row 3: not-a-date"
+    },
+    {
+      "id": "active-boolean",
+      "severity": "error",
+      "ruleId": "boolean",
+      "column": "Active",
+      "row": 4,
+      "value": "maybe",
+      "message": "Value 'maybe' in column 'Active' at row 4 is not a valid boolean."
+    }
+  ]
+}
