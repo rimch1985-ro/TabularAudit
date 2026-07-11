@@ -96,7 +96,7 @@ Data is **never** modified — TabularAudit detects and reports, it does not tra
 **Build from source:**
 
 ```bash
-git clone https://github.com/<your-org>/TabularAudit.git
+git clone https://github.com/rimch1985-ro/TabularAudit.git
 cd TabularAudit
 dotnet build
 dotnet run --project src/TabularAudit.Cli -- validate customers.csv --rules customers-rules.json

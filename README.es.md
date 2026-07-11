@@ -97,7 +97,7 @@ Los datos **nunca** se modifican — TabularAudit detecta y reporta, no transfor
 **Compilar desde el código fuente:**
 
 ```bash
-git clone https://github.com/<tu-org>/TabularAudit.git
+git clone https://github.com/rimch1985-ro/TabularAudit.git
 cd TabularAudit
 dotnet build
 dotnet run --project src/TabularAudit.Cli -- validate customers.csv --rules customers-rules.json
